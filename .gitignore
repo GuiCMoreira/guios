@@ -25,6 +25,10 @@ dist/
 # brainstorming companion (sessão local)
 .superpowers/
 
+# ferramentas locais / arquivos gerados para assistentes
+.serena/
+AGENTS.md
+
 # logs
 npm-debug.log*
 yarn-debug.log*
