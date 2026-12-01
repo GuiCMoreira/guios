@@ -218,3 +218,11 @@
   simples e parte técnica, em português e inglês.
 - A categoria **Mobile** voltou à barra lateral do app Projetos (tinha saído quando a vitrine
   ficou só com projetos web).
+
+## [5.3.1] - 2026-12-01
+
+### Domínio próprio
+
+- O portfólio passa a se apresentar como **guicmoreira.dev**: metadados e imagem de compartilhamento,
+  `robots.txt`, sitemap, link de demonstração do GuiOS e links do README. O endereço
+  `guicmoreira.vercel.app` continua respondendo e redireciona para o domínio novo.
