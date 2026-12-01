@@ -201,7 +201,7 @@ const allProjects: Project[] = [
     featured: true,
     stack: ["Next.js", "React 19", "TypeScript", "Tailwind v4", "Motion", "Zustand"],
     github: "https://github.com/GuiCMoreira/guios",
-    demo: "https://guicmoreira.vercel.app/os",
+    demo: "https://guicmoreira.dev/os",
     image: "/projects/guios.webp",
     tagline: {
       pt: "Este portfólio: o sistema operacional que você pode abrir agora",

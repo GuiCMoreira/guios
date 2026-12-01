@@ -16,9 +16,9 @@ dock, terminal de verdade, Safari e command palette. No celular, o sistema vira 
 ![Zustand](https://img.shields.io/badge/Zustand-janelas-443E38?style=flat-square)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20%C2%B7%20100%20%C2%B7%20100%20%C2%B7%20100-1B7A43?style=flat-square&logo=lighthouse&logoColor=white)
 
-**[guicmoreira.vercel.app](https://guicmoreira.vercel.app)** ·
-[GuiOS](https://guicmoreira.vercel.app/os) ·
-[Laboratório](https://guicmoreira.vercel.app/lab)
+**[guicmoreira.dev](https://guicmoreira.dev)** ·
+[GuiOS](https://guicmoreira.dev/os) ·
+[Laboratório](https://guicmoreira.dev/lab)
 
 ![Topo da landing: nome em TechText sobre a grade de pontos, cargo e foto](docs/screenshots/01-landing.webp)
 
