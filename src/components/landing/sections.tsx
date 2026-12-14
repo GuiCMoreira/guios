@@ -716,7 +716,7 @@ export function AboutSection() {
           title={t("landing.sec.about")}
         />
         <div className="grid items-start gap-10 lg:grid-cols-[300px_1fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28">
+          <div className="justify-self-center lg:sticky lg:top-28 lg:justify-self-stretch">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PHOTO_9X16}
@@ -727,16 +727,11 @@ export function AboutSection() {
               className="aspect-[9/16] w-48 rounded-3xl border border-line object-cover lg:w-full"
             />
           </div>
-          <div className="max-w-5xl space-y-10">
-            <WordReveal
-              text={t("landing.about.p1")}
-              className="font-display text-2xl leading-[1.3] font-semibold tracking-tight md:text-4xl"
-            />
-            <WordReveal
-              text={t("landing.about.p2")}
-              className="font-display text-2xl leading-[1.3] font-semibold tracking-tight md:text-4xl"
-            />
-          </div>
+          <WordReveal
+            paragraphs={[t("landing.about.p1"), t("landing.about.p2")]}
+            className="max-w-4xl space-y-6 md:space-y-10"
+            paragraphClassName="font-display text-xl leading-[1.45] font-medium tracking-tight md:text-3xl md:leading-[1.35] lg:text-4xl"
+          />
         </div>
       </Container>
     </section>

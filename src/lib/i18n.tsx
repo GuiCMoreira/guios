@@ -8,7 +8,6 @@ const STORAGE_KEY = "guios.lang";
 
 const dict: Record<string, LocalizedText> = {
   // Landing (portfólio clássico em /)
-  "landing.open": { pt: "Disponível para novas oportunidades", en: "Open to new opportunities" },
   "landing.nav.projects": { pt: "Projetos", en: "Projects" },
   "landing.nav.experience": { pt: "Experiência", en: "Experience" },
   "landing.nav.about": { pt: "Sobre", en: "About" },
@@ -63,12 +62,12 @@ const dict: Record<string, LocalizedText> = {
   "landing.stack.backend": { pt: "Backend & dados", en: "Backend & data" },
   "landing.stack.tools": { pt: "Infra & ferramentas", en: "Infra & tooling" },
   "landing.about.p1": {
-    pt: "Sou o Guilherme, desenvolvedor fullstack em Bragança Paulista, SP. Comecei construindo projetos próprios em PHP e no ecossistema React, e hoje trabalho no desenvolvimento e evolução de um ERP de grande porte para o setor de food service.",
-    en: "I'm Guilherme, a fullstack developer from Bragança Paulista, Brazil. I started out building my own projects in PHP and the React ecosystem, and today I develop and evolve a large-scale ERP for the food service industry.",
+    pt: "Sou o Guilherme, desenvolvedor fullstack em Bragança Paulista, SP. Comecei com projetos próprios em PHP e React, e hoje trabalho num ERP de grande porte para food service.",
+    en: "I'm Guilherme, a fullstack developer from Bragança Paulista, Brazil. I started with my own projects in PHP and React, and today I work on a large-scale ERP for food service.",
   },
   "landing.about.p2": {
-    pt: "Gosto de entender o problema antes de escrever a primeira linha, e de cuidar tanto da experiência de quem usa quanto da qualidade do código. Este site é um exemplo: além desta página, ele carrega um sistema operacional inteiro construído do zero.",
-    en: "I like to understand the problem before writing the first line, and to care about the user's experience as much as the quality of the code. This site is an example: besides this page, it carries an entire operating system built from scratch.",
+    pt: "Gosto de entender o problema antes da primeira linha de código e de cuidar de quem usa tanto quanto do código. Este site mostra isso: tem um sistema operacional inteiro aqui dentro.",
+    en: "I like to understand the problem before the first line of code, and to care about the people using it as much as the code itself. This site shows it: there's a whole operating system inside.",
   },
   "landing.contact.title.before": { pt: "Vamos construir ", en: "Let's build " },
   "landing.contact.title.mark": { pt: "algo juntos?", en: "something together?" },

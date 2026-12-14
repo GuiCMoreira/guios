@@ -146,10 +146,12 @@ function ScrollRow({
   reverse: boolean;
   still: boolean;
 }) {
+  // A faixa repete as ferramentas 3x e fica bem larga: 36% dela andava 3x mais
+  // rápido que o próprio scroll. Com 7%, anda cerca de metade do que se rola.
   const x = useTransform(
     progress,
     [0, 1],
-    reverse ? ["-32%", "4%"] : ["4%", "-32%"],
+    reverse ? ["-6%", "1%"] : ["1%", "-6%"],
   );
   // repete para a faixa nunca acabar dentro da tela
   const items = [...row.items, ...row.items, ...row.items];
@@ -183,8 +185,15 @@ function ScrollRow({
  * Pilha de cartões (ScrollStack, versão sticky + motion): cada cartão gruda
  * um pouco abaixo do anterior e os de trás encolhem/escurecem enquanto os
  * novos chegam por cima.
+ *
+ * Todos os cartões ficam com a altura do mais alto: com alturas diferentes,
+ * um cartão baixo por cima de um alto deixava a base do alto aparecendo, e o
+ * efeito mudava de cartão para cartão. A faixa que sobra de cada um (STACK_GAP)
+ * é menor que o espaçamento interno, então só aparece a borda, nunca o texto.
  */
 export type StackCardItem = { key: string; node: ReactNode; tone?: "soft" };
+
+const STACK_GAP = 16;
 
 export function StackCards({ cards }: { cards: StackCardItem[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -192,9 +201,33 @@ export function StackCards({ cards }: { cards: StackCardItem[] }) {
     target: ref,
     offset: ["start start", "end end"],
   });
+
+  useIsomorphicLayoutEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const items = [...box.querySelectorAll<HTMLElement>("[data-stack-card]")];
+    // direto no DOM: medir com estado causaria um render a cada ajuste
+    const equalize = () => {
+      items.forEach((el) => (el.style.minHeight = ""));
+      const tallest = Math.max(...items.map((el) => el.offsetHeight));
+      items.forEach((el) => (el.style.minHeight = `${tallest}px`));
+    };
+    equalize();
+    // Observa o conteúdo de cada cartão, que não recebe o minHeight: troca de
+    // idioma, largura, altura da tela ou fonte carregando refazem a conta, e
+    // gravar o minHeight não dispara o observer de novo (sem laço).
+    const ro = new ResizeObserver(equalize);
+    items.forEach(
+      (el) => el.firstElementChild && ro.observe(el.firstElementChild),
+    );
+    return () => ro.disconnect();
+  }, [cards.length]);
+
   const n = cards.length;
+  // flow-root: sem ele, a margem do último cartão escapa para fora da pilha
+  // (colapso de margens) e o espaço que ela deveria dar aos de trás some.
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative flow-root">
       {cards.map((c, i) => (
         <StackCard
           key={c.key}
@@ -233,11 +266,16 @@ function StackCard({
     [0, (total - 1 - index) * 0.12],
   );
   return (
+    // Todos com a mesma margem, inclusive o último: o sticky só gruda enquanto a
+    // área de conteúdo da pilha tem espaço abaixo do cartão, margem incluída.
+    // Sem margem no último, os de trás batiam no fundo 12vh antes de ele chegar
+    // e subiam juntos, deixando a data do penúltimo à mostra.
     <div
-      className="sticky mb-[12vh] last:mb-0"
-      style={{ top: `calc(16vh + ${index * 28}px)` }}
+      className="sticky mb-[12vh]"
+      style={{ top: `calc(max(14vh, 80px) + ${index * STACK_GAP}px)` }}
     >
       <motion.div
+        data-stack-card
         style={reduced ? undefined : { scale }}
         className={`relative origin-top overflow-hidden rounded-[28px] shadow-2xl shadow-black/10 ${
           // "soft": cartão mais leve, tracejado - projetos pessoais não são vínculo de trabalho
@@ -259,17 +297,21 @@ function StackCard({
 
 /**
  * Texto que acende palavra por palavra conforme a leitura avança
- * (ScrollReveal). O texto inteiro está no DOM desde o início: leitor de tela
- * e SEO leem normalmente - só a opacidade é coreografada.
+ * (ScrollReveal). Vários parágrafos formam uma sequência só: o segundo começa
+ * a acender quando o primeiro termina (antes, cada um tinha a própria
+ * animação e, no celular, os dois acendiam juntos). O texto inteiro está no
+ * DOM desde o início: leitor de tela e SEO leem normalmente.
  */
 export function WordReveal({
-  text,
+  paragraphs,
   className,
+  paragraphClassName,
 }: {
-  text: string;
+  paragraphs: string[];
   className?: string;
+  paragraphClassName?: string;
 }) {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -277,20 +319,32 @@ export function WordReveal({
   });
   // A estrutura (e o ref do scroll) é sempre a mesma; com "reduzir movimento" as
   // palavras só não variam de opacidade. Trocar de árvore quebrava a hidratação.
-  const words = text.split(" ");
+  const split = paragraphs.map((p) => p.split(" "));
+  const total = split.reduce((n, words) => n + words.length, 0);
+  // índice da primeira palavra de cada parágrafo na sequência inteira
+  const starts = split.map((_, p) =>
+    split.slice(0, p).reduce((n, words) => n + words.length, 0),
+  );
   return (
-    <p ref={ref} className={className}>
-      {words.map((w, i) => (
-        <RevealWord
-          key={i}
-          still={!!reduced}
-          progress={scrollYProgress}
-          range={[i / words.length, (i + 1) / words.length]}
-        >
-          {w}
-        </RevealWord>
+    <div ref={ref} className={className}>
+      {split.map((words, p) => (
+        <p key={p} className={paragraphClassName}>
+          {words.map((w, i) => {
+            const at = starts[p] + i;
+            return (
+              <RevealWord
+                key={i}
+                still={!!reduced}
+                progress={scrollYProgress}
+                range={[at / total, (at + 1) / total]}
+              >
+                {w}
+              </RevealWord>
+            );
+          })}
+        </p>
       ))}
-    </p>
+    </div>
   );
 }
 
@@ -305,8 +359,9 @@ function RevealWord({
   range: [number, number];
   still: boolean;
 }) {
-  // 0.5 é o mínimo que mantém contraste ≥3:1 (texto grande) nos dois temas
-  const opacity = useTransform(progress, range, [0.5, 1]);
+  // 0.62 é o mínimo que mantém contraste ≥4,5:1 nos dois temas com o texto em
+  // 20px (celular); 0.5 só bastava quando o texto era grande (3:1).
+  const opacity = useTransform(progress, range, [0.62, 1]);
   return (
     <>
       <motion.span style={still ? undefined : { opacity }}>
