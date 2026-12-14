@@ -226,3 +226,20 @@
 - O portfólio passa a se apresentar como **guicmoreira.dev**: metadados e imagem de compartilhamento,
   `robots.txt`, sitemap, link de demonstração do GuiOS e links do README. O endereço
   `guicmoreira.vercel.app` continua respondendo e redireciona para o domínio novo.
+
+## [5.4.0] - 2026-12-14
+
+### Landing mais leve e pensada para o celular
+
+- O topo perdeu o selo "Disponível para novas oportunidades": a página fica mais com cara de
+  portfólio do que de currículo.
+- No celular, "Ver projetos" e "fale comigo" ficam na mesma linha e as redes juntas na de baixo; a
+  foto do topo e a do "Sobre" ficam centralizadas.
+- O topo só se afasta (encolhe, desfoca e some) ao rolar no desktop. No celular a foto fica embaixo
+  do texto, e o efeito apagava a foto antes de ela aparecer inteira.
+- As faixas de ferramentas andam cerca de metade do que se rola (antes andavam até 3 vezes mais).
+- Experiência: os três cartões têm a mesma altura e cada um cobre o anterior por inteiro, deixando
+  só uma borda fina. Antes, o cartão baixo deixava aparecer a base do alto, e os de trás subiam
+  antes do último chegar, mostrando a data do penúltimo.
+- "Sobre": os dois parágrafos acendem em sequência, como um texto só; fonte menor e mais leve no
+  celular e textos mais curtos.
