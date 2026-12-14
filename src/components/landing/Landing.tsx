@@ -34,7 +34,7 @@ import {
   Shiny,
   StarButton,
 } from "./fx/rb";
-import { ZoomIn } from "./fx/scroll";
+import { useMediaQuery, ZoomIn } from "./fx/scroll";
 import {
   AboutSection,
   Container,
@@ -122,9 +122,14 @@ function Header() {
 function Hero() {
   const { t } = useI18n();
   const reduced = useReducedMotionSafe();
+  // No celular o hero é mais alto que a tela e a foto fica embaixo do texto: o
+  // afastamento (que começa aos 150px) apagava a foto antes de ela aparecer.
+  // Parallax e afastamento ficam só no desktop, onde o hero cabe numa tela.
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const fx = desktop && !reduced;
   const { scrollY } = useScroll();
   // parallax sutil: a foto sobe mais devagar que o texto ao rolar
-  const photoY = useTransform(scrollY, [0, 600], [0, reduced ? 0 : 70]);
+  const photoY = useTransform(scrollY, [0, 600], [0, fx ? 70 : 0]);
   // ao rolar, o hero se afasta: encolhe, desfoca e some - a página "entra" no conteúdo
   const exitScale = useTransform(scrollY, [0, 700], [1, 0.9]);
   const exitOpacity = useTransform(scrollY, [150, 700], [1, 0]);
@@ -145,9 +150,9 @@ function Hero() {
       <HeroDots />
       <motion.div
         style={
-          reduced
-            ? undefined
-            : { scale: exitScale, opacity: exitOpacity, filter: exitBlur }
+          fx
+            ? { scale: exitScale, opacity: exitOpacity, filter: exitBlur }
+            : undefined
         }
         className="relative origin-top"
       >
@@ -164,21 +169,11 @@ function Hero() {
                 <HeroName first="Guilherme" last="Carvalho" />
               </motion.div>
 
-              <motion.div
-                {...enter(0.18)}
-                className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"
-              >
+              <motion.div {...enter(0.18)} className="mt-6">
                 <RoleRotator
                   prefix={t("landing.hero.rolePrefix")}
                   roles={t("landing.hero.roles").split("|")}
                 />
-                <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-text-lo uppercase">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
-                  {t("landing.open")}
-                </p>
               </motion.div>
 
               <motion.p
@@ -188,65 +183,71 @@ function Hero() {
                 {t("landing.hero.sub")}
               </motion.p>
 
+              {/* Dois grupos que quebram juntos: no celular, "Ver projetos" e "fale
+                  comigo" na primeira linha e as redes inteiras na segunda. */}
               <motion.div
                 {...enter(0.34)}
-                className="mt-9 flex flex-wrap items-center gap-4"
+                className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-5"
               >
-                <Magnetic strength={0.3}>
-                  <StarButton as="a" href="#projetos" data-cursor="hover">
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                      {t("welcome.cta")}
-                      <ArrowDown className="h-4 w-4" />
-                    </span>
-                  </StarButton>
-                </Magnetic>
-                {[
-                  {
-                    label: "LinkedIn",
-                    href: LINKEDIN_URL,
-                    icon: <LinkedInIcon className="h-4 w-4" />,
-                  },
-                  {
-                    label: "Instagram",
-                    href: INSTAGRAM_URL,
-                    icon: <InstagramIcon className="h-4 w-4" />,
-                  },
-                  {
-                    label: "GitHub",
-                    href: GITHUB_URL,
-                    icon: <GitHubIcon className="h-4 w-4" />,
-                  },
-                ].map((l) => (
-                  <Magnetic key={l.label} strength={0.35}>
+                <div className="flex items-center gap-6">
+                  <Magnetic strength={0.3}>
+                    <StarButton as="a" href="#projetos" data-cursor="hover">
+                      <span className="inline-flex items-center gap-2 text-sm font-semibold">
+                        {t("welcome.cta")}
+                        <ArrowDown className="h-4 w-4" />
+                      </span>
+                    </StarButton>
+                  </Magnetic>
+                  <Magnetic strength={0.35}>
                     <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer"
+                      href="#contato"
                       data-cursor="hover"
-                      aria-label={l.label}
-                      className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-text-lo transition-colors hover:border-line-strong hover:text-text-hi"
+                      className="group inline-flex items-center gap-1 font-mono text-sm underline decoration-line underline-offset-4 transition-colors hover:decoration-fx"
                     >
-                      {l.icon}
+                      {t("landing.hero.talk")}
+                      <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
                     </a>
                   </Magnetic>
-                ))}
-                <Magnetic strength={0.35}>
-                  <a
-                    href="#contato"
-                    data-cursor="hover"
-                    className="group inline-flex items-center gap-1 font-mono text-sm underline decoration-line underline-offset-4 transition-colors hover:decoration-fx"
-                  >
-                    {t("landing.hero.talk")}
-                    <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
-                  </a>
-                </Magnetic>
+                </div>
+                <div className="flex items-center gap-3">
+                  {[
+                    {
+                      label: "LinkedIn",
+                      href: LINKEDIN_URL,
+                      icon: <LinkedInIcon className="h-4 w-4" />,
+                    },
+                    {
+                      label: "Instagram",
+                      href: INSTAGRAM_URL,
+                      icon: <InstagramIcon className="h-4 w-4" />,
+                    },
+                    {
+                      label: "GitHub",
+                      href: GITHUB_URL,
+                      icon: <GitHubIcon className="h-4 w-4" />,
+                    },
+                  ].map((l) => (
+                    <Magnetic key={l.label} strength={0.35}>
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-cursor="hover"
+                        aria-label={l.label}
+                        className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-text-lo transition-colors hover:border-line-strong hover:text-text-hi"
+                      >
+                        {l.icon}
+                      </a>
+                    </Magnetic>
+                  ))}
+                </div>
               </motion.div>
             </div>
 
             <motion.div
               {...enter(0.2)}
               style={{ y: photoY }}
-              className="justify-self-start lg:justify-self-end"
+              className="justify-self-center lg:justify-self-end"
             >
               <TiltPhoto
                 src={PHOTO_3X4}
