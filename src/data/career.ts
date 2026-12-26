@@ -61,7 +61,6 @@ export const career: CareerEntry[] = [
       "PostgreSQL",
       "Supabase",
       "Prisma",
-      "Redis",
       "RabbitMQ",
       "Socket.IO",
       "Docker",
@@ -83,15 +82,15 @@ export const education = {
 };
 
 export const mainStack = [
+  "C#/.NET",
+  "Flutter",
+  "PHP",
   "Next.js",
   "React",
   "TypeScript",
-  "PHP",
-  "MySQL",
   "Node.js",
-  "React Native",
+  "MySQL",
   "Docker",
-  "Tailwind CSS",
   "RabbitMQ",
 ];
 
@@ -126,6 +125,7 @@ export const toolGroups: {
       "Node.js",
       "NestJS",
       "C#",
+      ".NET",
       "MySQL",
       "PostgreSQL",
       "Supabase",

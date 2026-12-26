@@ -19,8 +19,8 @@ const dict: Record<string, LocalizedText> = {
   },
   "landing.hero.mark": { pt: "usam todos os dias.", en: "use every day." },
   "landing.hero.sub": {
-    pt: "Desenvolvedor fullstack: Next.js, React, TypeScript e PHP. Hoje desenvolvo e evoluo um ERP multi-tenant para food service na Altec Sistemas.",
-    en: "Fullstack developer: Next.js, React, TypeScript and PHP. Currently building and evolving a multi-tenant ERP for the food service industry at Altec Sistemas.",
+    pt: "Desenvolvedor fullstack: C#/.NET, Flutter, PHP e Next.js. Hoje desenvolvo e evoluo um ERP multi-tenant para food service na Altec Sistemas.",
+    en: "Fullstack developer: C#/.NET, Flutter, PHP and Next.js. Currently building and evolving a multi-tenant ERP for the food service industry at Altec Sistemas.",
   },
   "landing.sec.projects": { pt: "Projetos selecionados", en: "Selected projects" },
   "landing.sec.projectsAside": { pt: "Código real, no GitHub", en: "Real code, on GitHub" },

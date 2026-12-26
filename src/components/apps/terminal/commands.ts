@@ -67,7 +67,7 @@ function neofetch(lang: Lang): string[] {
         "Host:     Guilherme Moreira",
         `Uptime:   ${uptime}+ anos codando`,
         "Shell:    fullstack (front + back)",
-        "Kernel:   Next.js / React / PHP",
+        "Kernel:   C# / Flutter / PHP / Next.js",
         "Local:    Bragança Paulista, SP",
         "Fuel:     café ☕",
       ]
@@ -78,7 +78,7 @@ function neofetch(lang: Lang): string[] {
         "Host:     Guilherme Moreira",
         `Uptime:   ${uptime}+ years coding`,
         "Shell:    fullstack (front + back)",
-        "Kernel:   Next.js / React / PHP",
+        "Kernel:   C# / Flutter / PHP / Next.js",
         "Location: Bragança Paulista, SP, Brazil",
         "Fuel:     coffee ☕",
       ];
@@ -109,12 +109,12 @@ export function runCommand(input: string, ctx: CommandContext): string[] | "CLEA
       return isPt
         ? [
             "Guilherme Moreira, Desenvolvedor Web Fullstack.",
-            "Next.js · React · TypeScript · PHP · MySQL.",
+            "C#/.NET · Flutter · PHP · Next.js · MySQL.",
             "Construo sistemas corporativos de dia e ideias próprias à noite.",
           ]
         : [
             "Guilherme Moreira, Fullstack Web Developer.",
-            "Next.js · React · TypeScript · PHP · MySQL.",
+            "C#/.NET · Flutter · PHP · Next.js · MySQL.",
             "I build corporate systems by day and my own ideas by night.",
           ];
 

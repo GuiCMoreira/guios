@@ -252,3 +252,11 @@
   GuiOS, no laboratório e nos metadados.
 - A imagem de compartilhamento e nove capturas do README foram refeitas com o nome novo.
 - Os links do LinkedIn apontam para `linkedin.com/in/guicmoreira`.
+
+## [5.4.2] - 2026-12-26
+
+### Stack alinhada com o LinkedIn e o GitHub
+
+- A apresentação passa a citar **C#/.NET, Flutter, PHP e Next.js** na landing, nos metadados, no
+  terminal, no buscador e em "Sobre este Dev".
+- Redis sai dos projetos próprios: o Restaurant Digital deixou de usar.

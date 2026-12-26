@@ -62,8 +62,8 @@ export function SearchPage({
         : "Guilherme Moreira | Fullstack Web Developer | LinkedIn",
       url: "linkedin.com › in › guicmoreira",
       snippet: pt
-        ? "Next.js · React · TypeScript · PHP · MySQL. Sistemas corporativos de dia, ideias próprias à noite. Exatamente o dev que você pesquisou."
-        : "Next.js · React · TypeScript · PHP · MySQL. Corporate systems by day, personal ideas by night. Exactly the dev you searched for.",
+        ? "C#/.NET · Flutter · PHP · Next.js · MySQL. Sistemas corporativos de dia, ideias próprias à noite. Exatamente o dev que você pesquisou."
+        : "C#/.NET · Flutter · PHP · Next.js · MySQL. Corporate systems by day, personal ideas by night. Exactly the dev you searched for.",
       action: () => window.open(LINKEDIN_URL, "_blank", "noopener,noreferrer"),
     },
     {

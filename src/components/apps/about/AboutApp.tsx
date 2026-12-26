@@ -255,8 +255,8 @@ function buildNotes(): Note[] {
             {
               k: { pt: "Memória", en: "Memory" },
               v: {
-                pt: "Next.js, React, PHP e SQL sempre carregados",
-                en: "Next.js, React, PHP and SQL always loaded",
+                pt: "C#, Flutter, PHP, Next.js e SQL sempre carregados",
+                en: "C#, Flutter, PHP, Next.js and SQL always loaded",
               },
             },
             {

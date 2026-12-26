@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Guilherme Moreira | Desenvolvedor Fullstack",
   description:
-    "Portfólio de Guilherme Moreira, desenvolvedor web fullstack (Next.js, React, TypeScript, PHP): projetos, experiência e stack, com um sistema operacional interativo dentro, o GuiOS.",
+    "Portfólio de Guilherme Moreira, desenvolvedor web fullstack (C#/.NET, Flutter, PHP, Next.js): projetos, experiência e stack, com um sistema operacional interativo dentro, o GuiOS.",
   keywords: [
     "Guilherme Moreira",
     "desenvolvedor fullstack",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Guilherme Moreira | Desenvolvedor Fullstack",
     description:
-      "Um portfólio que é um sistema operacional: janelas, dock, terminal interativo e command palette. Next.js · React · PHP.",
+      "Um portfólio que é um sistema operacional: janelas, dock, terminal interativo e command palette. C#/.NET, Flutter, PHP e Next.js.",
     type: "website",
     locale: "pt_BR",
     alternateLocale: "en_US",
