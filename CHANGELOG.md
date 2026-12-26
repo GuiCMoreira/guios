@@ -250,5 +250,5 @@
 
 - O site passa a usar **Guilherme Moreira**, o mesmo nome do GitHub e do LinkedIn, na landing, no
   GuiOS, no laboratório e nos metadados.
-- A imagem de compartilhamento foi refeita com o nome novo.
+- A imagem de compartilhamento e nove capturas do README foram refeitas com o nome novo.
 - Os links do LinkedIn apontam para `linkedin.com/in/guicmoreira`.
