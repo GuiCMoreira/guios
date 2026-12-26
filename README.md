@@ -1,6 +1,6 @@
 <div align="center">
 
-# GuiOS · portfólio do Guilherme Carvalho
+# GuiOS · portfólio do Guilherme Moreira
 
 **Um portfólio em duas camadas: uma landing que qualquer pessoa entende em 30 segundos e, por
 trás dela, um sistema operacional inteiro para quem quiser explorar.**
@@ -227,7 +227,7 @@ Robôs de busca e quem abre o link num celular lento viam uma página vazia.
 A correção virou regra: efeito só do cliente fica **ao lado** do conteúdo, nunca em volta. O
 `ClickSpark` ganhou a prop `global` e virou uma camada fixa que escuta cliques na janela. Os outros
 efeitos (TechText, DotGrid, Threads) têm um substituto estático que aparece no servidor e enquanto
-o canvas carrega (`useReady` em `fx/rb.tsx`). O `<h1>` com "Guilherme Carvalho" está sempre no DOM.
+o canvas carrega (`useReady` em `fx/rb.tsx`). O `<h1>` com "Guilherme Moreira" está sempre no DOM.
 
 </details>
 
@@ -251,7 +251,7 @@ erros de console nos dois modos.
 <summary><strong>Janelas que não cobrem a apresentação</strong></summary>
 
 No GuiOS, as janelas nasciam em posições fixas e caíam em cima do cartão "Olá, eu sou Guilherme
-Carvalho" e do widget de clima, justamente o que quem chega precisa ver.
+Moreira" e do widget de clima, justamente o que quem chega precisa ver.
 
 `window-placement.ts` mede, no momento de abrir, a camada de janelas e os widgets marcados com
 `data-desktop-widget`. A janela vai para a maior área livre, encolhe se a tela for pequena e as

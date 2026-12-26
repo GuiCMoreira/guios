@@ -78,7 +78,7 @@ function AboutDialog({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col items-center text-center">
         <Image
           src={AVATAR_URL}
-          alt="Guilherme Carvalho"
+          alt="Guilherme Moreira"
           width={64}
           height={64}
           className="rounded-full ring-2 ring-accent/40"

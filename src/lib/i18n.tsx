@@ -325,8 +325,8 @@ const dict: Record<string, LocalizedText> = {
   },
   "guigle.didYouMean": { pt: "Você quis dizer:", en: "Did you mean:" },
   "guigle.didYouMeanQuery": {
-    pt: "contratar o Guilherme Carvalho",
-    en: "hire Guilherme Carvalho",
+    pt: "contratar o Guilherme Moreira",
+    en: "hire Guilherme Moreira",
   },
   "guigle.footer": {
     pt: "Guigle™: resultados imparciais desde nunca. Nenhum outro dev foi consultado na produção desta página.",

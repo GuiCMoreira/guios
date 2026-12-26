@@ -58,16 +58,16 @@ export function SearchPage({
   const results: SearchResult[] = [
     {
       title: pt
-        ? "Guilherme de Carvalho Moreira | Desenvolvedor Web Fullstack | LinkedIn"
-        : "Guilherme de Carvalho Moreira | Fullstack Web Developer | LinkedIn",
-      url: "linkedin.com › in › guilherme-de-carvalho-moreira",
+        ? "Guilherme Moreira | Desenvolvedor Web Fullstack | LinkedIn"
+        : "Guilherme Moreira | Fullstack Web Developer | LinkedIn",
+      url: "linkedin.com › in › guicmoreira",
       snippet: pt
         ? "Next.js · React · TypeScript · PHP · MySQL. Sistemas corporativos de dia, ideias próprias à noite. Exatamente o dev que você pesquisou."
         : "Next.js · React · TypeScript · PHP · MySQL. Corporate systems by day, personal ideas by night. Exactly the dev you searched for.",
       action: () => window.open(LINKEDIN_URL, "_blank", "noopener,noreferrer"),
     },
     {
-      title: "GuiCMoreira (Guilherme Carvalho) · GitHub",
+      title: "GuiCMoreira (Guilherme Moreira) · GitHub",
       url: "github.com › GuiCMoreira",
       snippet: pt
         ? "Microsserviços com RabbitMQ, um TCC em PHP sem framework, um app de finanças self-hosted com domínio testado e este portfólio que você está usando agora."
@@ -129,7 +129,7 @@ export function SearchPage({
         {t("guigle.didYouMean")}{" "}
         <button
           type="button"
-          onClick={() => onNavigate(pt ? "contratar o Guilherme Carvalho" : "hire Guilherme Carvalho")}
+          onClick={() => onNavigate(pt ? "contratar o Guilherme Moreira" : "hire Guilherme Moreira")}
           className="font-semibold text-accent italic hover:underline"
         >
           {t("guigle.didYouMeanQuery")}

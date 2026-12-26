@@ -243,3 +243,12 @@
   antes do último chegar, mostrando a data do penúltimo.
 - "Sobre": os dois parágrafos acendem em sequência, como um texto só; fonte menor e mais leve no
   celular e textos mais curtos.
+
+## [5.4.1] - 2026-12-25
+
+### Nome e LinkedIn atualizados
+
+- O site passa a usar **Guilherme Moreira**, o mesmo nome do GitHub e do LinkedIn, na landing, no
+  GuiOS, no laboratório e nos metadados.
+- A imagem de compartilhamento foi refeita com o nome novo.
+- Os links do LinkedIn apontam para `linkedin.com/in/guicmoreira`.

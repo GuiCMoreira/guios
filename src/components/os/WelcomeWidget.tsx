@@ -18,12 +18,12 @@ export function WelcomeWidget() {
       transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
       data-desktop-widget="welcome"
       className="glass absolute top-[22%] left-[8%] z-10 max-w-md rounded-3xl p-8"
-      aria-label={t("welcome.hello") + " Guilherme Carvalho"}
+      aria-label={t("welcome.hello") + " Guilherme Moreira"}
     >
       <div className="flex items-center gap-4">
         <Image
           src={AVATAR_URL}
-          alt="Guilherme Carvalho"
+          alt="Guilherme Moreira"
           width={56}
           height={56}
           className="rounded-full ring-2 ring-accent/40"
@@ -34,7 +34,7 @@ export function WelcomeWidget() {
             {t("welcome.hello")}
           </p>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-text-hi">
-            Guilherme Carvalho
+            Guilherme Moreira
           </h2>
         </div>
       </div>

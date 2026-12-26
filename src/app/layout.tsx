@@ -23,11 +23,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Guilherme Carvalho | Desenvolvedor Fullstack",
+  title: "Guilherme Moreira | Desenvolvedor Fullstack",
   description:
-    "Portfólio de Guilherme Carvalho, desenvolvedor web fullstack (Next.js, React, TypeScript, PHP): projetos, experiência e stack, com um sistema operacional interativo dentro, o GuiOS.",
+    "Portfólio de Guilherme Moreira, desenvolvedor web fullstack (Next.js, React, TypeScript, PHP): projetos, experiência e stack, com um sistema operacional interativo dentro, o GuiOS.",
   keywords: [
-    "Guilherme Carvalho",
+    "Guilherme Moreira",
     "desenvolvedor fullstack",
     "Next.js",
     "React",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     "PHP",
     "portfólio",
   ],
-  authors: [{ name: "Guilherme Carvalho", url: "https://github.com/GuiCMoreira" }],
+  authors: [{ name: "Guilherme Moreira", url: "https://github.com/GuiCMoreira" }],
   openGraph: {
-    title: "Guilherme Carvalho | Desenvolvedor Fullstack",
+    title: "Guilherme Moreira | Desenvolvedor Fullstack",
     description:
       "Um portfólio que é um sistema operacional: janelas, dock, terminal interativo e command palette. Next.js · React · PHP.",
     type: "website",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guilherme Carvalho | Desenvolvedor Fullstack",
+    title: "Guilherme Moreira | Desenvolvedor Fullstack",
     description:
       "Um portfólio que é um sistema operacional: janelas, dock, terminal interativo e command palette.",
   },

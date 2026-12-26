@@ -63,8 +63,8 @@ function buildNotes(): Note[] {
         {
           kind: "p",
           text: {
-            pt: "Sou o Guilherme Carvalho, desenvolvedor fullstack em Bragança Paulista, SP. Programo desde 2022, sou formado em Análise e Desenvolvimento de Sistemas pela FATEC e, desde agosto de 2026, trabalho na Altec Sistemas, empresa de software para o setor de food service.",
-            en: "I'm Guilherme Carvalho, a fullstack developer from Bragança Paulista, Brazil. I've been coding since 2022, I hold a degree in Systems Analysis and Development from FATEC and, since August 2026, I've worked at Altec Sistemas, a software company for the food service industry.",
+            pt: "Sou o Guilherme Moreira, desenvolvedor fullstack em Bragança Paulista, SP. Programo desde 2022, sou formado em Análise e Desenvolvimento de Sistemas pela FATEC e, desde agosto de 2026, trabalho na Altec Sistemas, empresa de software para o setor de food service.",
+            en: "I'm Guilherme Moreira, a fullstack developer from Bragança Paulista, Brazil. I've been coding since 2022, I hold a degree in Systems Analysis and Development from FATEC and, since August 2026, I've worked at Altec Sistemas, a software company for the food service industry.",
           },
         },
         { kind: "h", text: { pt: "O que eu faço", en: "What I do" } },
@@ -491,7 +491,7 @@ export function AboutApp() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={PHOTO_3X4}
-            alt="Guilherme Carvalho"
+            alt="Guilherme Moreira"
             width={48}
             height={48}
             className="h-12 w-12 rounded-full object-cover object-top"

@@ -166,7 +166,7 @@ function Hero() {
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-20">
             <div>
               <motion.div {...enter(0.08)}>
-                <HeroName first="Guilherme" last="Carvalho" />
+                <HeroName first="Guilherme" last="Moreira" />
               </motion.div>
 
               <motion.div {...enter(0.18)} className="mt-6">
@@ -251,7 +251,7 @@ function Hero() {
             >
               <TiltPhoto
                 src={PHOTO_3X4}
-                alt="Foto de Guilherme Carvalho"
+                alt="Foto de Guilherme Moreira"
                 className="aspect-[3/4] w-56 sm:w-64 lg:w-[clamp(17rem,24vw,27rem)]"
               />
             </motion.div>
@@ -304,7 +304,7 @@ function ContactSection() {
   const social = [
     {
       label: "LinkedIn",
-      handle: "guilherme-de-carvalho-moreira",
+      handle: "guicmoreira",
       cta: t("landing.contact.linkedinCta"),
       href: LINKEDIN_URL,
       icon: <LinkedInIcon className="h-6 w-6" />,
@@ -416,7 +416,7 @@ function Footer() {
   return (
     <footer className="border-t border-line py-8">
       <Container className="flex flex-col items-start justify-between gap-3 font-mono text-xs text-text-lo sm:flex-row sm:items-center">
-        <p>© {new Date().getFullYear()} Guilherme Carvalho</p>
+        <p>© {new Date().getFullYear()} Guilherme Moreira</p>
         <p>{t("landing.footer.made")}</p>
         <a
           href="#top"

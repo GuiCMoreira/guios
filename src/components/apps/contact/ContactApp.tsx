@@ -18,7 +18,7 @@ export function ContactApp() {
       id: "linkedin",
       icon: LinkedInIcon,
       name: "LinkedIn",
-      handle: "guilherme-de-carvalho-moreira",
+      handle: "guicmoreira",
       href: LINKEDIN_URL,
       action: t("contact.openLink"),
       gradient: "from-sky-600 to-blue-800",

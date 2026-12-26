@@ -68,7 +68,7 @@ type Proto = {
   height?: string;
 };
 
-const NAME = "Guilherme Carvalho";
+const NAME = "Guilherme Moreira";
 
 const GROUPS: { title: string; prompt: string; items: Proto[] }[] = [
   {
@@ -97,7 +97,7 @@ const GROUPS: { title: string; prompt: string; items: Proto[] }[] = [
             <div className="pointer-events-none relative flex h-full flex-col justify-center px-10">
               <p className="font-mono text-sm text-fx-ink">gui@os:~$ whoami</p>
               <p className="font-display text-6xl font-bold tracking-[-0.04em] md:text-8xl">Guilherme</p>
-              <p className="text-outline font-display text-6xl font-bold tracking-[-0.04em] md:text-8xl">Carvalho</p>
+              <p className="text-outline font-display text-6xl font-bold tracking-[-0.04em] md:text-8xl">Moreira</p>
             </div>
           </div>
         ),

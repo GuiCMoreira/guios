@@ -720,7 +720,7 @@ export function AboutSection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PHOTO_9X16}
-              alt="Guilherme Carvalho"
+              alt="Guilherme Moreira"
               width={720}
               height={1280}
               loading="lazy"

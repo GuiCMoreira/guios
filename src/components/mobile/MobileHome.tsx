@@ -150,7 +150,7 @@ export function MobileHome({ onOpen }: MobileHomeProps) {
         <div className="mt-2 flex items-center gap-3">
           <Image
             src={AVATAR_URL}
-            alt="Guilherme Carvalho"
+            alt="Guilherme Moreira"
             width={48}
             height={48}
             className="rounded-full ring-2 ring-accent/40"
@@ -158,7 +158,7 @@ export function MobileHome({ onOpen }: MobileHomeProps) {
           />
           <div>
             <h1 className="font-display text-lg font-semibold tracking-tight text-text-hi">
-              Guilherme Carvalho
+              Guilherme Moreira
             </h1>
             <p className="font-mono text-[10px] tracking-wide text-accent uppercase">
               {t("welcome.role")}
