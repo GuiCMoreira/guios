@@ -16,7 +16,7 @@ const allProjects: Project[] = [
     year: 2026,
     category: "web",
     featured: true,
-    stack: ["Next.js", "NestJS", "RabbitMQ", "Socket.IO", "Supabase", "Redis"],
+    stack: ["Next.js", "NestJS", "RabbitMQ", "Socket.IO", "Supabase"],
     github: "https://github.com/GuiCMoreira/restaurant-digital",
     demo: "https://restaurant-digital-web.vercel.app",
     image: "/projects/restaurant-digital.webp",
@@ -39,8 +39,8 @@ const allProjects: Project[] = [
       },
     },
     description: {
-      pt: "O cliente pede pela mesa, a cozinha recebe na hora e o garçom fecha a conta. Três apps Next.js e quatro serviços NestJS (pedido, cozinha, comanda e notificação), cada um com o próprio banco, trocando eventos por um exchange do RabbitMQ.",
-      en: "Customers order from their table, the kitchen sees it instantly and the waiter closes the bill. Three Next.js apps and four NestJS services (order, kitchen, billing and notification), each with its own database, exchanging events through a RabbitMQ exchange.",
+      pt: "O cliente pede pela mesa, a cozinha recebe na hora e o garçom fecha a conta. Três apps Next.js e quatro serviços NestJS (pedido, cozinha, comanda e notificação), cada um dono das próprias tabelas, trocando eventos por um exchange do RabbitMQ.",
+      en: "Customers order from their table, the kitchen sees it instantly and the waiter closes the bill. Three Next.js apps and four NestJS services (order, kitchen, billing and notification), each owning its own tables, exchanging events through a RabbitMQ exchange.",
     },
     highlights: [
       {
